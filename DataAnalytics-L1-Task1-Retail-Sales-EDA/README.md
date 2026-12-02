@@ -83,7 +83,7 @@ The three datasets were analysed together to explore relationships between custo
 
 ## 7. Business Recommendations
 
-- **Customer targeting:** Consider testing campaigns for the larger 26–35 customer segment while continuing to monitor the needs of other age groups.
+- **Customer targeting:** Consider testing campaigns for the larger 18–35 customer segment while continuing to monitor the needs of other age groups.
 - **Category planning:** Review Electronics category performance when planning promotions, assortment, and inventory allocation.
 - **Product monitoring:** Track the availability and sales performance of popular products such as Noise Watch V7.
 - **Order experience:** Investigate cancellation and return patterns further to understand potential areas for operational improvement.
@@ -112,15 +112,28 @@ DataAnalytics-L1-Task1-Retail-Sales-EDA/
 ## 9. How to Run the Project
 
 1. Clone or download this repository.
-2. Open the project folder in Jupyter Notebook or JupyterLab.
+2. Open a terminal and move into the project directory:
+
+   ```bash
+   cd DataAnalytics-L1-Task1-Retail-Sales-EDA
+   ```
+
 3. Install the required libraries if they are not already available:
 
    ```bash
    pip install pandas numpy matplotlib seaborn jupyter
    ```
 
-4. Open `notebooks/retail_sales_eda.ipynb`.
-5. Run the notebook cells in order. The notebook reads the raw CSV files from `data/raw/` and saves cleaned datasets to `data/processed/`.
+4. Move into the `notebooks/` directory and launch Jupyter:
+
+   ```bash
+   cd notebooks
+   jupyter notebook retail_sales_eda.ipynb
+   ```
+
+5. Run the notebook cells in order. Launching Jupyter from the `notebooks/` directory ensures that the notebook's relative data paths resolve to `data/raw/` and `data/processed/` in the project directory.
+
+You can also open the [analysis notebook](notebooks/retail_sales_eda.ipynb) directly on GitHub to review the work without running it.
 
 ## 10. Conclusion
 
