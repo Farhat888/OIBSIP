@@ -99,7 +99,7 @@ DataAnalytics-L2-Task4-Google-Play-Store-Analysis/
    Windows:
 
    ```bash
-   .venv\\Scripts\\activate
+   .venv\Scripts\activate
    ```
 
    macOS/Linux:
