@@ -1,27 +1,26 @@
 # Google Play Store Analysis
 
-An exploratory data analysis (EDA) project focused on understanding the Google Play Store app ecosystem through app metadata and user reviews. The project covers data cleaning, app category and rating patterns, installs, pricing, estimated revenue, and review sentiment. It also includes interactive Plotly visualizations for exploring the results.
+An exploratory data analysis (EDA) project examining the Google Play Store app ecosystem using app metadata and user reviews. The project covers data quality, category distribution, ratings, installs, pricing, estimated revenue, and review sentiment, with Plotly charts for interactive exploration.
 
 ## Project Objectives
 
-- Understand how apps are distributed across Google Play Store categories.
-- Explore app ratings and the relationship between app size and installs.
-- Compare the availability of free and paid apps and examine paid-app pricing.
-- Estimate potential revenue from paid apps across categories.
-- Analyze user review sentiment overall and across app categories.
+- Understand how applications are distributed across Google Play Store categories.
+- Explore app ratings and compare rating patterns across categories and app types.
+- Examine app sizes and install-count patterns.
+- Compare free and paid applications and investigate paid-app pricing.
+- Estimate a revenue proxy for paid applications across categories.
+- Analyze review sentiment overall and across app categories.
 
 ## Dataset
 
-The project uses two publicly available Kaggle datasets:
+The project uses two public Kaggle datasets:
 
-| Dataset | Description | Original records |
+| Dataset | Contents | Original records |
 |---|---|---:|
-| Google Play Store Apps | App name, category, rating, reviews, size, installs, type, price, and other app metadata | 10,841 |
-| Google Play Store User Reviews | App names, translated review text, and review sentiment fields | 64,295 |
+| [Google Play Store Apps](https://www.kaggle.com/datasets/lava18/google-play-store-apps) | App name, category, rating, reviews, size, installs, type, price, and other metadata | 10,841 |
+| Google Play Store User Reviews | App names, translated review text, and sentiment-related fields | 64,295 |
 
-**Source:** [Google Play Store Apps and User Reviews – Kaggle](https://www.kaggle.com/datasets/lava18/google-play-store-apps)
-
-The original CSV files are stored in `data/raw/`. Cleaned datasets are stored in `data/processed/`.
+The original CSV files are stored in `data/raw/`. The cleaned outputs are saved in `data/processed/` when the notebook's cleaning section is run.
 
 ## Tools & Technologies
 
@@ -29,37 +28,41 @@ The original CSV files are stored in `data/raw/`. Cleaned datasets are stored in
 - Jupyter Notebook
 - Pandas and NumPy
 - Matplotlib and Seaborn
-- Plotly
+- Plotly Express
 - VADER Sentiment Analysis
 
-## Project Workflow
+## Analysis Workflow
 
-1. **Data loading and inspection** – loaded both datasets and examined their structure, data types, missing values, and duplicate records.
-2. **Data cleaning and preparation** – handled duplicate and invalid records, standardized relevant columns, converted numeric fields, and prepared the app and review datasets for analysis.
-3. **Exploratory data analysis** – investigated app categories, ratings, app size, installs, and content-related patterns.
-4. **Pricing and revenue analysis** – compared free and paid apps, explored paid-app price distributions, and calculated an estimated revenue proxy using installs multiplied by listed price.
-5. **Sentiment analysis** – applied VADER to review text and compared positive, neutral, and negative sentiment overall and by app category.
-6. **Interactive visualizations** – created Plotly charts to explore category distribution, ratings, app size versus installs, paid-app prices, review sentiment, and app-level comparisons.
+1. **Data loading and inspection** — loaded both datasets and examined their structure, data types, missing values, duplicates, and summary statistics.
+2. **Data cleaning** — handled duplicate and malformed app records, missing values, inconsistent entries, and numeric conversions; prepared cleaned app and review datasets.
+3. **Category analysis** — compared app counts and category shares.
+4. **Ratings analysis** — examined the overall rating distribution, average ratings by category, and free-versus-paid rating patterns.
+5. **Size and installs analysis** — explored app-size and install distributions and inspected their relationship.
+6. **Pricing and estimated revenue** — compared free and paid apps, examined paid-app prices, and calculated an estimated revenue proxy using install counts multiplied by listed prices.
+7. **Review sentiment analysis** — classified review text with VADER and compared sentiment overall and by app category.
+8. **Interactive exploration** — added Plotly charts for category counts, ratings, app size versus installs, paid-app prices, review sentiment, category sentiment, and app-level comparisons.
 
 ## Key Findings
 
-- **Category distribution:** FAMILY, GAME, and TOOLS are the most represented app categories, together accounting for approximately 37.72% of the apps.
-- **App ratings:** Most apps have ratings between 4.0 and 5.0, with the highest concentration around 4.4–4.6.
+- **Category distribution:** FAMILY is the largest category with 1,943 apps, followed by GAME (1,121) and TOOLS (843). Together, they represent approximately 37.72% of the cleaned app dataset.
+- **App ratings:** Most available ratings fall between 4.0 and 5.0, with the highest concentration around 4.4–4.6.
 - **Category ratings:** EVENTS has the highest average rating (4.44), while DATING has the lowest (3.97).
-- **Free vs. paid:** Approximately 92.61% of apps are free and 7.39% are paid.
+- **Free versus paid:** Approximately 92.61% of apps are free and 7.39% are paid.
 - **App size and installs:** No clear relationship was observed between app size and install counts. Apps of different sizes appear across a wide range of install levels.
-- **Paid-app pricing:** Most paid apps are priced between $1 and $5. The distribution is right-skewed, with a small number of high-priced apps.
-- **Estimated revenue:** FAMILY leads the estimated revenue analysis at approximately $185.78 million, followed by LIFESTYLE and GAME.
-- **Review sentiment:** VADER classified approximately 68.02% of analyzed reviews as positive, 19.76% as negative, and 12.22% as neutral.
-- **Category sentiment:** COMICS had the highest positive sentiment share (86.7%), while VIDEO_PLAYERS had the highest negative sentiment share (31.9%).
+- **Paid-app pricing:** Most paid apps are priced between $1 and $5. The distribution is right-skewed, with a small number of high-priced applications.
+- **Estimated revenue:** FAMILY leads the estimated revenue analysis at approximately $185.78 million, followed by LIFESTYLE (approximately $57.58 million) and GAME (approximately $40.99 million).
+- **Overall review sentiment:** VADER classified approximately 68.02% of analyzed reviews as positive, 19.76% as negative, and 12.22% as neutral.
+- **Category sentiment:** COMICS had the highest positive sentiment share (86.7%), while VIDEO_PLAYERS had the highest negative sentiment share (31.9%). COMICS' percentage is based on a relatively small matched review sample.
 
-## Important Limitations
+## Important Methodological Notes & Limitations
 
-- The dataset contains historical Google Play Store data, with app update dates extending back to 2018. The findings should not be treated as a description of today's app market.
-- Install counts are supplied in predefined ranges rather than as exact download totals.
-- Estimated revenue is a rough analytical proxy calculated as `Installs × Price`. It is not actual revenue and does not account for in-app purchases, advertising, platform fees, refunds, or other revenue sources.
-- VADER is a rule-based sentiment tool. Its classifications reflect the emotional tone of review text and are not definitive measures of customer satisfaction.
-- Sentiment percentages for categories with relatively few matched reviews should be interpreted cautiously.
+- **Historical data:** The dataset contains historical Google Play Store information, with app update dates extending back to 2018. Findings should not be interpreted as a description of today's app market.
+- **Install estimates:** Install counts are supplied in predefined ranges rather than exact download totals.
+- **Estimated revenue:** The calculation `Installs × Price` is only a rough analytical proxy. It is not actual revenue and does not account for in-app purchases, advertising, platform fees, refunds, or other revenue sources.
+- **Sentiment classification:** VADER is a rule-based tool. Its labels represent the emotional tone of review text and are not definitive measures of customer satisfaction.
+- **Category mapping:** Some app names occur under multiple categories. To avoid assigning an ambiguous category, the category-level sentiment analysis uses only apps with a unique app-to-category mapping. As a result, 26,861 of 29,692 cleaned reviews were matched; 2,831 reviews were not included in the category-level comparison.
+- **Small category samples:** Sentiment percentages for categories with relatively few matched reviews should be interpreted cautiously.
+- **Ratings:** The rating-distribution chart excludes records with missing ratings.
 
 ## Repository Structure
 
@@ -74,26 +77,51 @@ DataAnalytics-L2-Task4-Google-Play-Store-Analysis/
 │       └── googleplaystore_reviews_cleaned.csv
 ├── notebooks/
 │   └── google_play_store_analysis.ipynb
+├── requirements.txt
 └── README.md
 ```
 
 ## How to Run
 
-1. Clone or download this repository.
-2. Install the required libraries:
+1. Clone the repository and open the project folder:
 
    ```bash
-   pip install pandas numpy matplotlib seaborn plotly vaderSentiment jupyter
+   git clone https://github.com/Farhat888/OIBSIP.git
+   cd OIBSIP/DataAnalytics-L2-Task4-Google-Play-Store-Analysis
    ```
 
-3. Open the notebook from the `notebooks/` directory:
+2. (Recommended) Create and activate a virtual environment.
 
    ```bash
-   jupyter notebook google_play_store_analysis.ipynb
+   python -m venv .venv
    ```
 
-4. Run the notebook cells in order. The notebook reads the raw CSV files from the relative `../data/raw/` path.
+   Windows:
 
-## Notebook
+   ```bash
+   .venv\\Scripts\\activate
+   ```
+
+   macOS/Linux:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Start Jupyter from the project root:
+
+   ```bash
+   jupyter notebook
+   ```
+
+5. Open `notebooks/google_play_store_analysis.ipynb` and run the cells in order. The notebook reads the raw CSV files from `../data/raw/` relative to the notebook directory and writes cleaned outputs to `../data/processed/`.
+
+## Project Notebook
 
 [Open the Google Play Store Analysis notebook](notebooks/google_play_store_analysis.ipynb)
